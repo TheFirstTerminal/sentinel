@@ -59,15 +59,13 @@ func TestDownloadAndKeepCopy(t *testing.T) {
 	body := "203.0.113.0/24\n"
 	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write([]byte(body)) }))
 	defer srv.Close()
-	old := http.DefaultClient
-	http.DefaultClient = srv.Client()
-	defer func() { http.DefaultClient = old }()
 
 	dir := t.TempDir()
 	f, err := New(srv.URL+"/list", dir, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
+	f.client = srv.Client()
 	f.refresh(context.Background())
 	if f.Match(netip.MustParseAddr("203.0.113.7")) == "" {
 		t.Fatal("downloaded list not used")
@@ -83,6 +81,7 @@ func TestDownloadAndKeepCopy(t *testing.T) {
 		t.Fatal("empty download replaced the list")
 	}
 	g, _ := New(srv.URL+"/list", dir, nil)
+	g.client = srv.Client()
 	srv.Close()
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()

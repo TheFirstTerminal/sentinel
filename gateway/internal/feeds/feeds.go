@@ -77,6 +77,8 @@ type Feeds struct {
 	cur   atomic.Pointer[table]
 	mu    sync.Mutex
 	lists map[string][]netip.Prefix // last good copy of each list
+	// client downloads the lists; nil means http.DefaultClient.
+	client *http.Client
 }
 
 // New reads the setting: names from Known or https URLs, comma separated.
@@ -169,7 +171,7 @@ func (f *Feeds) refresh(ctx context.Context) {
 	defer f.mu.Unlock()
 	changed := false
 	for _, n := range f.names {
-		body, err := fetch(ctx, f.urls[n])
+		body, err := fetch(ctx, f.client, f.urls[n])
 		if err != nil {
 			f.warn("IP list download failed; keeping the last copy", n, err.Error())
 			continue
@@ -200,7 +202,7 @@ func (f *Feeds) warn(msg, list, err string) {
 	}
 }
 
-func fetch(ctx context.Context, url string) (string, error) {
+func fetch(ctx context.Context, base *http.Client, url string) (string, error) {
 	ctx, cancel := context.WithTimeout(ctx, 2*time.Minute)
 	defer cancel()
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
@@ -208,7 +210,10 @@ func fetch(ctx context.Context, url string) (string, error) {
 		return "", err
 	}
 	req.Header.Set("User-Agent", "Sentinel IP list update")
-	client := *http.DefaultClient
+	if base == nil {
+		base = http.DefaultClient
+	}
+	client := *base
 	client.CheckRedirect = func(r *http.Request, via []*http.Request) error {
 		if r.URL.Scheme != "https" || len(via) >= 5 {
 			return fmt.Errorf("redirect to %s refused (https only, at most 5)", r.URL.Redacted())
