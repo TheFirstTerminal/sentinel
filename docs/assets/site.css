@@ -92,3 +92,23 @@ a.dl.extra { opacity: .8; }
 .legal { padding: 40px 0 64px; }
 .legal h2 { margin-top: 36px; font-size: 22px; }
 .legal p { line-height: 1.7; }
+
+/* Live demo */
+.examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.examples .tft-btn { font-size: 14px; padding: 8px 14px; }
+.demo { margin-top: 20px; display: grid; gap: 12px; }
+.reqline { display: flex; gap: 8px; flex-wrap: wrap; }
+.reqline select { flex: 0 0 auto; width: auto; }
+.reqline input { flex: 1 1 260px; min-width: 0; font-family: "JetBrains Mono", ui-monospace, monospace; }
+#demo-body { width: 100%; font-family: "JetBrains Mono", ui-monospace, monospace; }
+.demo-out { margin-top: 20px; min-height: 120px; }
+.demo-out .verdict { font: 700 28px/1.3 var(--tft-font-display); margin: 0; }
+.demo-out .ok { color: #1F8A5B; } .demo-out .blk { color: var(--tft-bad); }
+.demo-out .rule { color: inherit; }
+.demo-out .dim { color: var(--tft-mute); font-size: 14px; }
+.demo-out code { word-break: break-all; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+[dir="rtl"] .reqline, [dir="rtl"] #demo-body, [dir="rtl"] .demo-out code { direction: ltr; }
+.hits { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+.hits li { border: 1px solid var(--tft-line); border-radius: var(--tft-r-small); padding: 12px 14px; display: grid; gap: 4px; }
+.hits code { display: block; direction: ltr; text-align: left; word-break: break-all; }

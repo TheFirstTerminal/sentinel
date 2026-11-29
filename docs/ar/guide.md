@@ -10,11 +10,11 @@ nav_exclude: true
 
 [English](../guide.html)
 
-Sentinel بوابة حماية لتطبيقات الويب، والـ API، ونقاط الذكاء الاصطناعي. يگعد قدّام تطبيقك، ويفحص كل طلب (بقواعده الخاصة، وقواعد OWASP Core Rule Set، ونموذج تعلم آلي، ويا حدود الطلبات، والفخاخ، وحماية من حقن الأوامر)، ويشرح سبب كل قرار. يبدأ بوضع المراقبة، فتشوف شنو راح يحجب قبل ما يحجب أي شي.
+Sentinel بوابة حماية لتطبيقات الويب وواجهات API وخدمات الذكاء الاصطناعي. يعمل أمام تطبيقك، ويفحص كل طلب (بقواعده الخاصة، وقواعد OWASP Core Rule Set، ونموذج تعلّم آلي، إلى جانب حدود الطلبات والفخاخ والحماية من حقن الأوامر)، ويشرح سبب كل قرار. يبدأ في وضع المراقبة، فترى ما سيحجبه قبل أن يحجب أي شيء.
 
 ![لوحة التحكم](../dashboard.png)
 
-## جربه
+## جرّبه
 
 على جهازك (Docker)، وتطبيقك على المنفذ 3000:
 
@@ -25,33 +25,33 @@ docker run --rm -it -p 8080:8080 -v sentinel-data:/var/lib/sentinel \
   ghcr.io/thefirstterminal/sentinel
 ```
 
-بعدين افتح رابط `FIRST RUN` اللي يطبعه، وسوّي حساب المدير. على سيرفر Linux:
+ثم افتح رابط `FIRST RUN` الذي يطبعه، وأنشئ حساب المدير. على خادم Linux:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/TheFirstTerminal/sentinel/main/deploy/install.sh | sudo sh
 ```
 
-أو نزّل الملف لنظامك من [صفحة التنزيل](download.html).
+أو نزّل الملف المناسب لنظامك من [صفحة التنزيل](download.html). ويمكنك تجربة محرّك الكشف دون تثبيت في [صفحة التجربة](demo.html).
 
 ## الصفحات
 
-| الصفحة | لمن | شنو بيها |
+| الصفحة | لمن | المحتوى |
 |---|---|---|
-| [طرق التركيب](setups.html) | اللي يركّب Sentinel | ورا Nginx، ورا Cloudflare، على Kubernetes، أو مباشرة على الإنترنت؛ وشلون تتأكد يشتغل |
-| [الإعدادات](configuration.html) | اللي يشغّل Sentinel | كل الإعدادات |
-| [المجاني والـ Pro](pro.html) | الكل | الفرق بين النسختين، والسعر، وشلون تشتري |
-| [الاختبارات](../benchmarks.html) (بالإنكليزي) | الكل | نسبة الكشف، والاختبار المختوم، والسرعة |
-| [تقرير التعلم الآلي](../ml-report.html) (بالإنكليزي) | الكل | شگد زين النموذج، وأمثلة على شرحه |
-| [التقييم](../evaluation.html) (بالإنكليزي) | الكل | مهاجمة المختبر من برا وشنو طلع |
-| [OWASP ASVS](../asvs.html) (بالإنكليزي) | الكل | Sentinel مقابل معيار ASVS 4.0.3، ويا النواقص |
-| [سلسلة التوريد](../supply-chain.html) (بالإنكليزي) | اللي ينزّل أو ينشر | SBOM، فحص الثغرات، التواقيع، وشلون تتحقق من الملف |
+| [طرق التركيب](setups.html) | من يركّب Sentinel | خلف Nginx، أو خلف Cloudflare، أو على Kubernetes، أو مباشرةً على الإنترنت؛ وكيف تتأكد أنه يعمل |
+| [الإعدادات](configuration.html) | من يشغّل Sentinel | كل الإعدادات |
+| [المجاني وPro](pro.html) | الجميع | الفرق بين النسختين، والسعر، وطريقة الشراء |
+| [الاختبارات](../benchmarks.html) (بالإنجليزية) | الجميع | نسبة الكشف، والاختبار المختوم، والسرعة |
+| [تقرير التعلّم الآلي](../ml-report.html) (بالإنجليزية) | الجميع | مدى دقة النموذج، وأمثلة على شروحه |
+| [التقييم](../evaluation.html) (بالإنجليزية) | الجميع | مهاجمة المختبر من الخارج والنتائج |
+| [OWASP ASVS](../asvs.html) (بالإنجليزية) | الجميع | Sentinel مقابل معيار ASVS 4.0.3، مع النواقص |
+| [سلسلة التوريد](../supply-chain.html) (بالإنجليزية) | من ينزّل أو ينشر | SBOM، وفحص الثغرات، والتواقيع، وكيف تتحقق من الملف |
 
 ## التحديث
 
-- **Docker:** `docker pull ghcr.io/thefirstterminal/sentinel` وشغّل الحاوية من جديد. حسابك، والاستثناءات، والسجل كلها بـ `sentinel-data`.
-- **سكربت Linux:** شغّل نفس الأمر مرة ثانية.
-- **حزمة Debian/Ubuntu أو Fedora/RHEL:** نصّب الحزمة الجديدة فوگ القديمة.
+- **Docker:** `docker pull ghcr.io/thefirstterminal/sentinel` ثم شغّل الحاوية من جديد. حسابك والاستثناءات والسجل كلها في `sentinel-data`.
+- **سكربت Linux:** شغّل الأمر نفسه مرة أخرى.
+- **حزمة Debian/Ubuntu أو Fedora/RHEL:** ثبّت الحزمة الجديدة فوق القديمة.
 - **Homebrew:** `brew upgrade sentinel`.
-- **Pro:** نزّل النسخة الجديدة من [صفحة التنزيل](download.html#pro) بمفتاح ترخيصك.
+- **Pro:** نزّل الإصدار الجديد من [صفحة التنزيل](download.html#pro) بمفتاح ترخيصك.
 
-شنو تغيّر: [CHANGELOG](https://github.com/TheFirstTerminal/sentinel/blob/main/CHANGELOG.md). أسئلة ومشاكل: [GitHub issues](https://github.com/TheFirstTerminal/sentinel/issues). المشاكل الأمنية: شوف [SECURITY.md](https://github.com/TheFirstTerminal/sentinel/blob/main/SECURITY.md)، مو issue عام.
+ما الذي تغيّر: [CHANGELOG](https://github.com/TheFirstTerminal/sentinel/blob/main/CHANGELOG.md). الأسئلة والمشكلات: [GitHub issues](https://github.com/TheFirstTerminal/sentinel/issues). المشكلات الأمنية: راجع [SECURITY.md](https://github.com/TheFirstTerminal/sentinel/blob/main/SECURITY.md)، وليس issue عامًا.

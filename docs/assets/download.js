@@ -4,9 +4,9 @@
 (function () {
   const AR = document.documentElement.lang === "ar";
   const T = AR ? {
-    loading: "ديجيب آخر نسخة…", failed: "ما گدرنا نجيب قائمة الملفات. نزّل من صفحة الإصدارات بـ GitHub:", releases: "الإصدارات على GitHub",
-    version: (v) => "النسخة " + v, foryou: "لجهازك", checking: "ديتحقق من المفتاح…", nokey: "الصق مفتاح الترخيص أول.",
-    hello: (c, e) => "أهلاً " + c + ". المفتاح صالح لحد " + e + ". الروابط تشتغل 10 دقايق.", neterr: "ما گدرنا نوصل لخادم التنزيل. جرّب مرة ثانية.",
+    loading: "جارٍ جلب أحدث إصدار…", failed: "تعذّر تحميل قائمة الملفات. نزّله من صفحة الإصدارات على GitHub:", releases: "الإصدارات على GitHub",
+    version: (v) => "الإصدار " + v, foryou: "لجهازك", checking: "جارٍ التحقق من المفتاح…", nokey: "الصق مفتاح الترخيص أولًا.",
+    hello: (c, e) => "أهلًا " + c + ". المفتاح صالح حتى " + e + ". تعمل الروابط لمدة 10 دقائق.", neterr: "تعذّر الوصول إلى خادم التنزيل. حاول مرة أخرى.",
   } : {
     loading: "Getting the latest version…", failed: "Couldn't load the file list. Download from the GitHub releases page:", releases: "Releases on GitHub",
     version: (v) => "Version " + v, foryou: "For this computer", checking: "Checking your key…", nokey: "Paste your license key first.",
@@ -22,8 +22,8 @@
     [/_arm64\.deb$/, AR ? "حزمة Debian / Ubuntu" : "Debian / Ubuntu package", "ARM64 .deb", "linuxarm"],
     [/x86_64\.rpm$/, AR ? "حزمة RHEL / Fedora" : "RHEL / Fedora package", "x64 .rpm", "linux"],
     [/aarch64\.rpm$/, AR ? "حزمة RHEL / Fedora" : "RHEL / Fedora package", "ARM64 .rpm", "linuxarm"],
-    [/docker-amd64\.tar\.gz$/, AR ? "صورة Docker" : "Docker image", AR ? "x64، تتحمل بـ docker load" : "x64, for docker load", "docker"],
-    [/docker-arm64\.tar\.gz$/, AR ? "صورة Docker" : "Docker image", AR ? "ARM64، تتحمل بـ docker load" : "ARM64, for docker load", "docker"],
+    [/docker-amd64\.tar\.gz$/, AR ? "صورة Docker" : "Docker image", AR ? "x64، تُحمَّل بـ docker load" : "x64, for docker load", "docker"],
+    [/docker-arm64\.tar\.gz$/, AR ? "صورة Docker" : "Docker image", AR ? "ARM64، تُحمَّل بـ docker load" : "ARM64, for docker load", "docker"],
     [/^checksums\.txt$/, AR ? "قائمة التحقق" : "Checksums", "SHA-256", "extra"],
     [/^checksums\.txt\.sigstore\.json$/, AR ? "توقيع قائمة التحقق" : "Checksums signature", "Sigstore", "extra"],
     [/sbom\.spdx\.json$/, AR ? "قائمة المكونات (SBOM)" : "Software bill of materials", "SPDX", "extra"],

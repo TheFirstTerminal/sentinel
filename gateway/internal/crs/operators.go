@@ -3,7 +3,6 @@ package crs
 import (
 	"fmt"
 	"net"
-	"os"
 	"path/filepath"
 	"regexp"
 	"strconv"
@@ -57,7 +56,7 @@ func parseOperator(s, dir string) (*operator, error) {
 		op.words = strings.Fields(strings.ToLower(op.param))
 	case "pmfromfile", "pmf":
 		for _, f := range strings.Fields(op.param) {
-			data, err := os.ReadFile(filepath.Join(dir, f))
+			data, err := readFile(filepath.Join(dir, f))
 			if err != nil {
 				return nil, fmt.Errorf("operator @pmFromFile: %v", err)
 			}

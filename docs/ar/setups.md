@@ -9,11 +9,11 @@ nav_exclude: true
 
 [English](../setups.html)
 
-Sentinel وكيل عكسي (reverse proxy): الطلبات تمشي **الزائر ← (البروكسي أو الـ CDN مالتك) ← Sentinel ← تطبيقك**. هاي الصفحة تشرح الأماكن المعتادة اللي يگعد بيها، وشلون تتأكد يشتغل. الإعدادات مكتوبة كمفاتيح بـ `sentinel.yaml`، وكل واحد إله متغير بيئة ([الإعدادات](configuration.html)).
+Sentinel وكيل عكسي (reverse proxy): تسير الطلبات هكذا **الزائر ← (الوكيل أو شبكة CDN لديك) ← Sentinel ← تطبيقك**. تشرح هذه الصفحة المواضع المعتادة التي يعمل فيها، وكيف تتأكد من أنه يعمل. الإعدادات مكتوبة كمفاتيح في `sentinel.yaml`، ولكل منها متغير بيئة ([الإعدادات](configuration.html)).
 
-## هل هو شغال؟
+## هل يعمل؟
 
-شغّل هذني على العنوان اللي يستخدمه الزوار (بدّل `https://shop.example.com`):
+شغّل الأوامر التالية على العنوان الذي يستخدمه الزوار (استبدل `https://shop.example.com`):
 
 ```bash
 # 1. Sentinel answers
@@ -28,11 +28,11 @@ curl -s -o /dev/null -w "%{http_code}\n" "https://shop.example.com/?q=1'+UNION+S
 #    the IP of your own request is your public IP, not your proxy's.
 ```
 
-إذا الخطوة 3 طلعت عنوان البروكسي أو موزع الحمل مالتك، اضبط `trusted_proxies` مثل اللي جوة. بدونه كل الزوار يبينون IP واحد: حظر مهاجم واحد يحظر الكل، وحدود الطلبات تحسب الكل سوية.
+إذا أظهرت الخطوة 3 عنوان الوكيل أو موزّع الحمل لديك، فاضبط `trusted_proxies` كما هو موضح أدناه. من دونه يظهر كل الزوار بعنوان IP واحد: فحظر مهاجم واحد يحظر الجميع، وتُحسب حدود الطلبات للجميع معًا.
 
-## ورا Nginx (أو Apache، Caddy، Traefik)
+## خلف Nginx (أو Apache أو Caddy أو Traefik)
 
-خلّي Nginx للشغل اللي يسويه أصلاً (الشهادات، الملفات الثابتة)، ودز الباقي عن طريق Sentinel:
+اترك لـ Nginx العمل الذي يؤديه أصلًا (الشهادات والملفات الثابتة)، ومرّر الباقي عبر Sentinel:
 
 ```nginx
 location / {
@@ -47,7 +47,7 @@ location / {
 }
 ```
 
-(`$connection_upgrade` يحتاج الـ `map $http_upgrade $connection_upgrade { default upgrade; '' close; }` المعتاد ببلوك `http`.)
+(يتطلب `$connection_upgrade` التعريف المعتاد `map $http_upgrade $connection_upgrade { default upgrade; '' close; }` في كتلة `http`.)
 
 ```yaml
 listen: "127.0.0.1:8080"          # only Nginx can reach Sentinel
@@ -55,25 +55,25 @@ upstream: http://127.0.0.1:3000   # your app
 trusted_proxies: [127.0.0.1/32]   # believe X-Forwarded-For from Nginx only
 ```
 
-خلّي `Host` مثل ما هو: Sentinel يختار الموقع حسب اسم المضيف، ويمرره لتطبيقك بدون تغيير.
+أبقِ `Host` كما هو: يختار Sentinel الموقع حسب اسم المضيف، ويمرّره إلى تطبيقك دون تغيير.
 
-## ورا Cloudflare
+## خلف Cloudflare
 
-Cloudflare يرسل عنوان الزائر بـ `X-Forwarded-For`. صدّقه بس من عناوين Cloudflare نفسها ([القائمة الحالية](https://www.cloudflare.com/ips/))؛ وكلمة `cloudflare` تعنيها:
+يرسل Cloudflare عنوان الزائر في `X-Forwarded-For`. لا تثق به إلا إذا جاء من عناوين Cloudflare نفسها ([القائمة الحالية](https://www.cloudflare.com/ips/))؛ وكلمة `cloudflare` تعني هذه العناوين:
 
 ```yaml
 trusted_proxies: [cloudflare]   # all of Cloudflare's ranges, built in
 ```
 
-خطة Cloudflare المجانية گدام Sentinel تضيف اللي سيرفر واحد ما يگدر يسويه وحده: تمتص الإغراق (DDoS)، وCDN يوصل موقعك من مكان قريب على كل زائر. وSentinel وراها يسوي الشغل الدقيق: حجب مشروح، تسجيل دخول، وحدود لكل مستخدم.
+تضيف خطة Cloudflare المجانية أمام Sentinel ما لا يستطيع خادم واحد فعله وحده: امتصاص هجمات الإغراق (DDoS)، وشبكة CDN توصل موقعك من مكان قريب من كل زائر. ويتولى Sentinel خلفها العمل الدقيق: حجب مشروح، وتسجيل الدخول، وحدود لكل مستخدم.
 
-- **HTTPS:** خلّي وضع SSL بـ Cloudflare على *Full (strict)* وانطي Sentinel [شهادة origin من Cloudflare](https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/) (`tls.cert_file`، `tls.key_file`، `tls.listen: ":443"`). الـ HTTPS التلقائي مال Sentinel هم يشتغل ورا Cloudflare، بس شهادة الـ origin أبسط.
-- **Cloudflare Tunnel** (`cloudflared`): وجّه النفق على `http://localhost:8080` واضبط `trusted_proxies: [127.0.0.1/32]`.
-- سد جدار حماية السيرفر إلا على عناوين Cloudflare، حتى محد يلف من حول Cloudflare ويخربط شوفة Sentinel لمنو يتصل.
+- **HTTPS:** اضبط وضع SSL في Cloudflare على *Full (strict)* وأعطِ Sentinel [شهادة origin من Cloudflare](https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/) (`tls.cert_file`، `tls.key_file`، `tls.listen: ":443"`). يعمل HTTPS التلقائي في Sentinel خلف Cloudflare أيضًا، لكن شهادة origin أبسط.
+- **Cloudflare Tunnel** (`cloudflared`): وجّه النفق إلى `http://localhost:8080` واضبط `trusted_proxies: [127.0.0.1/32]`.
+- أغلق جدار حماية الخادم إلا أمام عناوين Cloudflare، حتى لا يلتفّ أحد حول Cloudflare ويضلّل Sentinel بشأن هوية المتصل.
 
 ## على Kubernetes
 
-الـ chart يشغّل Sentinel كـ Deployment وService. وجّه الـ Ingress مالتك على Sentinel بدل تطبيقك:
+يشغّل الـ chart برنامج Sentinel كـ Deployment وService. وجّه الـ Ingress لديك إلى Sentinel بدلًا من تطبيقك:
 
 ```bash
 helm install sentinel ./deploy/helm/sentinel --set config.upstream=http://my-app:3000
@@ -94,13 +94,13 @@ spec:
                 port: { number: 80 }   # the chart's Service port
 ```
 
-- الـ chart يصدّق `X-Forwarded-For` من نطاقات الكلستر الخاصة (`trusted_proxies`)، ومنها يرسل الـ Ingress controller.
-- إذا عندك نسختين أو أكثر، الحظر وحدود الطلبات ينشاركون بس عن طريق Redis: اضبط `REDIS_URL` (قيمة الـ chart `env`). الحسابات والمفتاح السري: `DATABASE_URL` و`secret.create: true`.
-- أكثر من تطبيق: Sentinel واحد يحميهم كلهم بـ `sites` ([أكثر من موقع](configuration.html#several-sites))، وقاعدة Ingress لكل واحد.
+- يثق الـ chart بـ `X-Forwarded-For` القادم من النطاقات الخاصة للعنقود (`trusted_proxies`)، ومنها يرسل الـ Ingress controller.
+- إذا كان لديك نسختان أو أكثر، فلا يُتشارك الحظر وحدود الطلبات إلا عبر Redis: اضبط `REDIS_URL` (قيمة `env` في الـ chart). للحسابات والمفتاح السري: `DATABASE_URL` و`secret.create: true`.
+- عدة تطبيقات: يحميها Sentinel واحد كلها عبر `sites` ([عدة مواقع](configuration.html#several-sites))، مع قاعدة Ingress لكل تطبيق.
 
 ### Sentinel نفسه كـ Ingress controller
 
-بدل ما تحط Sentinel ورا ingress controller ثاني، يگدر هو يكون الـ ingress controller: يقرا كل Ingress بيه `ingressClassName: sentinel` ويحمي ويوجّه المضيفين مالته بنفسه.
+بدلًا من وضع Sentinel خلف ingress controller آخر، يمكنه أن يكون هو الـ ingress controller: يقرأ كل Ingress يحمل `ingressClassName: sentinel` ويحمي مضيفيه ويوجّههم بنفسه.
 
 ```bash
 helm install sentinel ./deploy/helm/sentinel \
@@ -128,15 +128,15 @@ spec:
             backend: { service: { name: shop-api, port: { name: http } } }
 ```
 
-- كل مضيف يصير موقع اسمه `k8s-<namespace>-<ingress>`، ويطلع بلوحة التحكم مثل أي موقع. تغييرات الـ Ingress تنطبق خلال 10 ثواني بدون إعادة تشغيل.
-- المسارات بادئات (`Exact` ينعامل كبادئة). المضيف المستخدم من Ingress ثاني أو من ملف الإعدادات ينتجاوز، ويا تحذير بالسجل.
-- HTTPS: انهيه عند موزع الحمل مال السحابة، أو استخدم `tls.auto_domains` (أسرار `tls:` مال الـ Ingress ما تنقرا).
-- الـ chart ينطي صلاحية قراءة بس: عرض الـ Ingresses، وجلب الـ Services.
+- يصبح كل مضيف موقعًا باسم `k8s-<namespace>-<ingress>`، ويظهر في لوحة التحكم مثل أي موقع. تُطبَّق تغييرات الـ Ingress خلال 10 ثوانٍ دون إعادة تشغيل.
+- المسارات بادئات (يُعامَل `Exact` كبادئة). يُتجاهَل المضيف المستخدم في Ingress آخر أو في ملف الإعدادات، مع تحذير في السجل.
+- HTTPS: أنهِه عند موزّع الحمل السحابي، أو استخدم `tls.auto_domains` (لا تُقرأ أسرار `tls:` الخاصة بالـ Ingress).
+- يمنح الـ chart صلاحية القراءة فقط: عرض الـ Ingresses وجلب الـ Services.
 - الإعداد: `kubernetes_ingress_class` / `KUBERNETES_INGRESS_CLASS`.
 
-## مباشرة على الإنترنت
+## مباشرةً على الإنترنت
 
-ماكو بروكسي گدامه: Sentinel ياخذ المنفذين 80 و443 بنفسه وياخذ شهادات من Let's Encrypt.
+لا يوجد وكيل أمامه: يستخدم Sentinel المنفذين 80 و443 بنفسه ويحصل على شهادات من Let's Encrypt.
 
 ```yaml
 listen: ":80"
@@ -146,4 +146,4 @@ tls:
 upstream: http://127.0.0.1:3000
 ```
 
-هنا لا تضبط `trusted_proxies`: الزوار يتصلون بـ Sentinel مباشرة.
+هنا لا تضبط `trusted_proxies`: يتصل الزوار بـ Sentinel مباشرةً.

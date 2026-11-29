@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.20.0 · 2026-11-29
+- **Live demo**: [sentinel.tft.markets/demo.html](https://sentinel.tft.markets/demo.html) runs Sentinel's real engine (the same rules, OWASP Core Rule Set, ML model and prompt-injection checks) in the visitor's browser as WebAssembly. Type a request or pick an example and see the decision, the rules that matched and why. Nothing typed leaves the browser. English and Arabic.
+- **Command injection**: commands chained with a single `&` (`file.txt&id`, `x&wget http://…`, `&cmd /c`), a command after a line break inside a request body (`
+`, or `%0a` written into JSON), Windows `cmd /c` and `powershell` after a line break, and `wget`/`curl` with options such as `-qO-` are now caught. GraphQL queries, which list fields one per line, stay allowed.
+- **Path traversal**: separators encoded twice (`%255c`, `%252f`) around system file names are now caught.
+- Tuned on PayloadsAllTheThings and generated variants, never on the sealed test set; checked against 156,038 real browsing requests for new false alarms. The sealed test is unchanged at 87.2% (traversal 82.9%, command injection 78.1%): what it misses takes other forms, so those two stay the weak spots to work on.
+- **Arabic**: all Arabic text (the site, the dashboard, the setup and browser-check pages) is now plain Modern Standard Arabic.
+- **Rule set loading**: the OWASP Core Rule Set can be read from files built into the program (`crs.LoadFS`), which the demo uses.
+
 ## 0.19.2 · 2026-11-27
 - **IP lists**: the copy saved in the data folder now gets the same 3% check as a download, so a damaged or tampered file can't block normal visitors after a restart; two custom list URLs that cleaned up to the same file name no longer overwrite each other's saved copy; and changing `ip.feeds` and reloading stops the old lists' daily downloads instead of leaving them running.
 - **New-version notice**: only the version number from GitHub is kept and shown.

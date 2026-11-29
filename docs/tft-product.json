@@ -1,0 +1,30 @@
+{
+  "status": "live",
+  "icon": "shield",
+  "en": {
+    "name": "Sentinel",
+    "tag": "Security gateway",
+    "desc": "A security gateway for websites, APIs and AI endpoints that blocks attacks before they reach your server, and explains every decision it makes.",
+    "pts": [
+      "Blocks common attacks and abusive traffic",
+      "Tells you why each request was blocked",
+      "Try it live in your browser",
+      "Free version, with Pro for teams"
+    ],
+    "cta": "Visit Sentinel",
+    "wa": "Hi, I'm interested in Sentinel."
+  },
+  "ar": {
+    "name": "سنتينل",
+    "tag": "بوّابة حماية",
+    "desc": "بوّابة حماية للمواقع وواجهات API وخدمات الذكاء الاصطناعي، تصدّ الهجمات قبل أن تبلغ خادمك، وتبيّن لك علّة كل قرارٍ تتخذه.",
+    "pts": [
+      "تصدّ الهجمات المعروفة والزيارات المسيئة",
+      "تبيّن لك سبب رفض كل طلب",
+      "جرّبها مباشرةً في متصفحك",
+      "نسخةٌ مجانية، ونسخة Pro للفرق"
+    ],
+    "cta": "انتقل إلى سنتينل",
+    "wa": "السلام عليكم، أودّ الاستزادة في معرفة سنتينل."
+  }
+}

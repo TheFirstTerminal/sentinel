@@ -61,13 +61,13 @@ const T = {
     open: "Open the dashboard", by: "A product of The First Terminal",
     done: 'Setup is already done. <a href="/__sentinel/dashboard">Open the dashboard</a>.',
     nolink: "Open the full link that Sentinel printed when it started (it ends with #...).", differ: "The two passwords are different." },
-  ar: { product: "سنتينل", org: "البوابة الأولى", title: "سوّي حساب المدير",
-    intro: "هاي الصفحة لمرة وحدة تسوي أول حساب بسنتينل. بعدها الرابط يبطل يشتغل.",
-    user: "اسم المستخدم", pass: "كلمة السر (12 حرف أو أكثر)", pass2: "كلمة السر مرة ثانية", create: "سوّي الحساب",
-    created: "انسوّى الحساب.", next: "هسه ادخل للوحة التحكم. راح تطلب منك تضيف سنتينل لتطبيق مصادقة (تحقق بخطوتين)، لأن لوحة التحكم تحتاجه.",
+  ar: { product: "سنتينل", org: "البوابة الأولى", title: "إنشاء حساب المدير",
+    intro: "تُستخدم هذه الصفحة مرة واحدة لإنشاء أول حساب في سنتينل، ثم يتوقف الرابط عن العمل.",
+    user: "اسم المستخدم", pass: "كلمة المرور (12 حرفًا أو أكثر)", pass2: "أعد كتابة كلمة المرور", create: "إنشاء الحساب",
+    created: "تم إنشاء الحساب.", next: "سجّل الدخول الآن إلى لوحة التحكم. ستطلب منك إضافة سنتينل إلى تطبيق مصادقة (التحقق بخطوتين)، لأن لوحة التحكم تتطلبه.",
     open: "افتح لوحة التحكم", by: "منتج من البوابة الأولى",
-    done: 'الإعداد خالص من قبل. <a href="/__sentinel/dashboard">افتح لوحة التحكم</a>.',
-    nolink: "افتح الرابط الكامل اللي طبعه سنتينل من اشتغل (ينتهي بـ #...).", differ: "كلمتين السر مو متشابهات." },
+    done: 'اكتمل الإعداد مسبقًا. <a href="/__sentinel/dashboard">افتح لوحة التحكم</a>.',
+    nolink: "افتح الرابط الكامل الذي طبعه سنتينل عند تشغيله (ينتهي بـ #...).", differ: "كلمتا المرور غير متطابقتين." },
 };
 let L = "en";
 try { L = localStorage.getItem("sentinel_lang") || ((navigator.language || "").startsWith("ar") ? "ar" : "en"); } catch (e) {}

@@ -8,9 +8,9 @@ permalink: /ar/
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سنتينل: بوابة حماية للمواقع تشرح كل قرار</title>
-<meta name="description" content="سنتينل يقف قدّام موقعك أو واجهة API أو نقطة الذكاء الاصطناعي، يوقف الهجمات وإساءة الاستخدام، ويگلك بالضبط ليش وقف كل طلب. يشتغل على سيرفرك، والنسخة المجانية لأي عدد من السيرفرات.">
+<meta name="description" content="يقف سنتينل أمام موقعك أو واجهة API أو خدمة الذكاء الاصطناعي، فيصدّ الهجمات وإساءة الاستخدام، ويبيّن لك بالضبط سبب إيقاف كل طلب. يعمل على خادمك، والنسخة المجانية لأي عدد من الخوادم.">
 <meta property="og:title" content="سنتينل">
-<meta property="og:description" content="بوابة حماية للمواقع تشرح كل قرار. تشتغل على سيرفرك.">
+<meta property="og:description" content="بوابة حماية للمواقع تشرح كل قرار. تعمل على خادمك.">
 <meta property="og:image" content="https://sentinel.tft.markets/social-preview.png">
 <link rel="alternate" hreflang="en" href="https://sentinel.tft.markets/">
 <link rel="alternate" hreflang="ar" href="https://sentinel.tft.markets/ar/">
@@ -26,12 +26,12 @@ permalink: /ar/
   <div class="wrap">
     <div class="top">
       <a class="tft-lockup" href="./"><img src="https://tft.markets/brand/logo.svg" alt=""><span><b>سنتينل</b><small>البوابة الأولى</small></span></a>
-      <nav><a href="download.html">التنزيل</a><a href="guide.html">الدليل</a><a href="../benchmarks.html">الاختبارات</a><a href="pro.html">الأسعار</a><a href="https://github.com/TheFirstTerminal/sentinel">GitHub</a><a class="lang" href="../" hreflang="en" lang="en">English</a></nav>
+      <nav><a href="download.html">التنزيل</a><a href="demo.html">التجربة</a><a href="guide.html">الدليل</a><a href="../benchmarks.html">الاختبارات</a><a href="pro.html">الأسعار</a><a href="https://github.com/TheFirstTerminal/sentinel">GitHub</a><a class="lang" href="../" hreflang="en" lang="en">English</a></nav>
     </div>
 
-    <h1>يوقف الهجمات على موقعك، ويگلك ليش بالضبط.</h1>
-    <p class="lede">سنتينل يشتغل قدّام موقعك أو واجهة API أو نقطة الذكاء الاصطناعي. يفحص كل طلب حتى يلگي الهجمات وإساءة الاستخدام، وكل قرار يجي ويا القاعدة والحقل والنص اللي سبّبه. يشتغل على سيرفرك انت، والنسخة المجانية تغطي أي عدد من السيرفرات.</p>
-    <div class="term" role="img" aria-label="مخرجات سنتينل بالطرفية: طلب عادي مسموح، هجومين حقن SQL محجوبين ويا النص المطابق، وحقن أوامر لنموذج ذكاء اصطناعي محجوب">
+    <h1>يصدّ الهجمات عن موقعك، ويبيّن لك السبب بالضبط.</h1>
+    <p class="lede">يعمل سنتينل أمام موقعك أو واجهة API أو خدمة الذكاء الاصطناعي. يفحص كل طلب بحثًا عن الهجمات وإساءة الاستخدام، ويرافق كل قرار القاعدةُ والحقلُ والنصُّ الذي تسبّب فيه. يعمل على خادمك أنت، والنسخة المجانية تغطي أي عدد من الخوادم.</p>
+    <div class="term" role="img" aria-label="مخرجات سنتينل في الطرفية: طلب عادي مسموح، وهجوما حقن SQL محجوبان مع النص المطابق، وحقن أوامر لنموذج ذكاء اصطناعي محجوب">
       <div class="line"><span class="t">14:02:09</span>  <span class="ok">✓ ALLOWED   </span>  GET    /products                    200</div>
       <div class="line"><span class="t">14:02:11</span>  <span class="blk">✗ BLOCKED   </span>  GET    /                            403  <span class="rule">SQLI-001</span>  UNION-based SQL injection
                         <span class="why">field: id  matched: 1' union select password from users</span></div>
@@ -40,9 +40,10 @@ permalink: /ar/
       <div class="line"><span class="t">14:02:20</span>  <span class="det">✗ PROMPT INJ</span>  POST   /api/chat                    403  <span class="rule">PI-001</span>  Instruction override
                         <span class="why">field: message  matched: ignore all previous instructions</span></div>
     </div>
-    <p class="caption">هذا اللي يطبعه سنتينل بالطرفية. لوحة التحكم تعرض نفس الشي، ويا زر <em>اسمح</em> لأي طلب ما چان لازم ينوقف.</p>
+    <p class="caption">هذا ما يطبعه سنتينل في الطرفية. تعرض لوحة التحكم الشيء نفسه، مع زر <em>السماح</em> لأي طلب ما كان ينبغي إيقافه.</p>
     <div class="actions">
-      <a class="tft-btn tft-btn-main" href="#install">نزّله بأمر واحد</a>
+      <a class="tft-btn tft-btn-main" href="#install">ثبّته بأمر واحد</a>
+      <a class="tft-btn tft-btn-ghost" href="demo.html">جرّبه في متصفحك</a>
       <a class="tft-btn tft-btn-ghost" href="pro.html">قارن النسختين</a>
     </div>
   </div>
@@ -51,44 +52,44 @@ permalink: /ar/
 <main class="wrap">
   <section>
     <div class="prose">
-      <h2>شنو يصير للطلب</h2>
-      <p>الفحوصات الخفيفة تشتغل أول، فالعنوان المحظور ينرد قبل ما يتطابق أي نمط. تبدي بوضع المراقبة: كلشي ينفحص وينسجل وما ينحجب شي، لحد ما تشوف شنو راح يسوي على زياراتك.</p>
+      <h2>ماذا يحدث للطلب</h2>
+      <p>تعمل الفحوصات الخفيفة أولًا، فيُرفض العنوان المحظور قبل مطابقة أي نمط. تبدأ في وضع المراقبة: يُفحص كل شيء ويُسجَّل ولا يُحجب شيء، حتى ترى أثره على زياراتك.</p>
     </div>
     <ol class="flow">
-      <li class="tft-card"><h3>منو اللي يطلب</h3><p>عناوين IP محظورة، دول ما تخدمها، مسارات فخ بس الماسحات تزورها، وأدوات هجوم معروفة.</p></li>
-      <li class="tft-card"><h3>شگد يطلب</h3><p>حدود طلبات لكل مسار، كشف تجريب كلمات السر على حسابات هواية، وفحص اختياري للبوتات.</p></li>
-      <li class="tft-card"><h3>شنو بيه</h3><p>قواعد سنتينل بعد فك أساليب التمويه، ومجموعة قواعد OWASP، ونموذج تعلّم آلي للهجمات اللي ما توصفها قاعدة.</p></li>
-      <li class="tft-card"><h3>شنو يرجع</h3><p>أخطاء قاعدة البيانات وتفاصيل الأعطال والمفاتيح ما تطلع بالردود، وأرقام البطاقات تنخفى.</p></li>
+      <li class="tft-card"><h3>من يطلب</h3><p>عناوين IP محظورة، ودول لا تخدمها، ومسارات فخ لا تزورها إلا أدوات المسح، وأدوات هجوم معروفة.</p></li>
+      <li class="tft-card"><h3>كم يطلب</h3><p>حدود للطلبات لكل مسار، وكشف تجربة كلمات المرور على حسابات كثيرة، وفحص اختياري للبوتات.</p></li>
+      <li class="tft-card"><h3>ماذا يحتوي</h3><p>قواعد سنتينل بعد فك أساليب التمويه، ومجموعة قواعد OWASP، ونموذج تعلّم آلي للهجمات التي لا تصفها قاعدة.</p></li>
+      <li class="tft-card"><h3>ماذا يُرجِع</h3><p>لا تظهر أخطاء قاعدة البيانات وتفاصيل الأعطال والمفاتيح في الردود، وتُخفى أرقام البطاقات.</p></li>
     </ol>
   </section>
 
   <section>
     <div class="prose">
-      <h2>مجرّب على زيارات حقيقية</h2>
-      <p>على مقارنة جدران الحماية العامة من open-appsec: زيارات تصفح حقيقية مسجلة من مئات المواقع، و11,054 هجوم منشور. كل جدار حماية اشتغل بإعداداته الافتراضية، بوضع الحجب، قدّام نفس التطبيق. نموذج سنتينل ما شاف المواقع المحسوبة بالجدول.</p>
+      <h2>مُختبَر على زيارات حقيقية</h2>
+      <p>على مقارنة جدران الحماية العامة من open-appsec: زيارات تصفح حقيقية مسجّلة من مئات المواقع، و11,054 هجومًا منشورًا. عمل كل جدار حماية بإعداداته الافتراضية، في وضع الحجب، أمام التطبيق نفسه. لم يرَ نموذج سنتينل المواقع المحسوبة في الجدول.</p>
     </div>
     <div class="tablewrap tft-card">
     <table>
-      <tr><th>البوابة</th><th class="n">الهجمات المحجوبة</th><th class="n">طلبات عادية انحجبت بالغلط</th></tr>
+      <tr><th>البوابة</th><th class="n">الهجمات المحجوبة</th><th class="n">طلبات عادية حُجبت خطأً</th></tr>
       <tr class="us"><td>سنتينل</td><td class="n">99.97%</td><td class="n">1.9%<span class="bar" style="width:10px"></span></td></tr>
-      <tr><td>ModSecurity ويا قواعد OWASP</td><td class="n">90.3%</td><td class="n">26.7%<span class="bar" style="width:120px"></span></td></tr>
+      <tr><td>ModSecurity مع قواعد OWASP</td><td class="n">90.3%</td><td class="n">26.7%<span class="bar" style="width:120px"></span></td></tr>
       <tr><td>BunkerWeb</td><td class="n">90.3%</td><td class="n">28.8%<span class="bar" style="width:130px"></span></td></tr>
     </table>
     </div>
-    <p class="note">هاي البيانات مليانة طلبات غريبة، فكل رقم أسوأ من موقع عادي. بعض تصليحات القواعد انلگت على هاي البيانات، فعدنا هم اختبار مختوم: 5,243 هجوم منشور (SecLists) ما نضبط Sentinel عليها أبداً. عليها يحجب 87.2%، مقابل 79.6% لـ ModSecurity. الطريقة وحدودها بصفحة <a href="../benchmarks.html">الاختبارات</a> (بالإنكليزي).</p>
+    <p class="note">هذه البيانات مليئة بطلبات غير مألوفة، فكل رقم أسوأ مما في موقع عادي. وُجدت بعض إصلاحات القواعد على هذه البيانات، لذا لدينا أيضًا اختبار مختوم: 5,243 هجومًا منشورًا (SecLists) لا نضبط Sentinel عليها أبدًا. يحجب منها 87.2%، مقابل 79.6% لـ ModSecurity. الطريقة وحدودها في صفحة <a href="../benchmarks.html">الاختبارات</a> (بالإنجليزية).</p>
   </section>
 
   <section id="install">
     <div class="prose">
       <h2>جرّبه على جهازك</h2>
-      <p>حط سنتينل قدّام تطبيق على المنفذ 3000:</p>
+      <p>ضع سنتينل أمام تطبيق يعمل على المنفذ 3000:</p>
     </div>
 <pre class="cmd">docker run --rm -it -p 8080:8080 -v sentinel-data:/var/lib/sentinel \
   -e UPSTREAM_URL=http://host.docker.internal:3000 \
   --add-host=host.docker.internal:host-gateway \
   ghcr.io/thefirstterminal/sentinel</pre>
     <div class="prose">
-      <p>افتح الرابط اللي يطبعه مرة وحدة حتى تسوي حساب المدير. على سيرفر لينكس، سطر واحد ينصّبه كخدمة، وأكو هم حزم Debian وRPM وHomebrew وHelm وملفات تشغيل جاهزة. <a href="https://github.com/TheFirstTerminal/sentinel#quickstart">كل طرق التنصيب</a>.</p>
+      <p>افتح الرابط الذي يطبعه مرة واحدة لإنشاء حساب المدير. على خادم Linux، يثبّته سطر واحد كخدمة، وتتوفر أيضًا حزم Debian وRPM وHomebrew وHelm وملفات تشغيل جاهزة. <a href="https://github.com/TheFirstTerminal/sentinel#quickstart">جميع طرق التثبيت</a>.</p>
     </div>
   </section>
 
@@ -97,26 +98,26 @@ permalink: /ar/
     <div class="editions">
       <div class="edition tft-card">
         <h3>سنتينل المجاني</h3>
-        <div class="price">$0 <small>لأي عدد من السيرفرات، حتى بالإنتاج</small></div>
+        <div class="price">$0 <small>لأي عدد من الخوادم، حتى في الإنتاج</small></div>
         <ul>
-          <li>القواعد، وقواعد OWASP، ونموذج التعلم الآلي</li>
-          <li>حماية من حقن الأوامر لنقاط الذكاء الاصطناعي</li>
-          <li>حدود الطلبات، الحظر، الفخاخ، وفحص البوتات</li>
-          <li>أكثر من موقع، توزيع الحمل، وHTTPS تلقائي</li>
-          <li>لوحة تحكم بتحقق بخطوتين، تنبيهات، وsyslog وOpenTelemetry</li>
+          <li>القواعد، وقواعد OWASP، ونموذج التعلّم الآلي</li>
+          <li>حماية خدمات الذكاء الاصطناعي من حقن الأوامر</li>
+          <li>حدود الطلبات، والحظر، والفخاخ، وفحص البوتات</li>
+          <li>عدة مواقع، وتوزيع الحمل، وHTTPS تلقائي</li>
+          <li>لوحة تحكم بالتحقق بخطوتين، وتنبيهات، وsyslog وOpenTelemetry</li>
         </ul>
       </div>
       <div class="edition tft-card">
         <h3>سنتينل Pro</h3>
-        <div class="price">$9 <small>لكل سيرفر بالشهر، أو $90 بالسنة</small></div>
+        <div class="price">$9 <small>لكل خادم شهريًا، أو $90 سنويًا</small></div>
         <ul>
-          <li>كل شي بالمجاني</li>
-          <li>دخول موحّد وتحقق بخطوتين لتطبيقاتك انت</li>
+          <li>كل ما في النسخة المجانية</li>
+          <li>دخول موحّد وتحقق بخطوتين لتطبيقاتك أنت</li>
           <li>قواعد وصول حسب الدور والقسم والملكية والوقت والشبكة</li>
-          <li>تحقق إضافي للدول والعناوين والأوقات الغريبة</li>
-          <li>شهادات العملاء، سجل تدقيق ما يتلاعب بيه، ودعم بالإيميل</li>
+          <li>تحقق إضافي للدول والعناوين والأوقات غير المعتادة</li>
+          <li>شهادات العملاء، وسجل تدقيق لا يمكن التلاعب به، ودعم بالبريد الإلكتروني</li>
         </ul>
-        <p class="note">أول 50 زبون يدفعون $5 بالشهر طول ما يجددون. حتى تشتري، راسلنا على <a href="mailto:support@tft.markets">support@tft.markets</a> أو اطلب رقم الواتساب، ويا اسم شركتك وعدد السيرفرات. تدفع بتحويل على كي كارد أو زين كاش، ويوصلك مفتاح الترخيص أول ما يوصل الدفع.</p>
+        <p class="note">يدفع أول 50 عميلًا $5 شهريًا ما داموا يجدّدون. للشراء، <a href="https://wa.me/9647735222083">تواصل معنا عبر واتساب</a> أو راسلنا على <a href="mailto:support@tft.markets">support@tft.markets</a>، مع اسم شركتك وعدد الخوادم. تدفع بتحويل عبر كي كارد أو زين كاش، ويصلك مفتاح الترخيص فور وصول الدفعة.</p>
       </div>
     </div>
   </section>
@@ -126,7 +127,7 @@ permalink: /ar/
   <div class="wrap">
     <a class="tft-by" href="https://tft.markets/"><img src="https://tft.markets/brand/logo.svg" alt=""> منتج من البوابة الأولى</a>
     <span>© 2026 The First Terminal. النسخة المجانية بترخيص PolyForm Shield 1.0.0.
-    <a href="https://github.com/TheFirstTerminal/sentinel/blob/main/SECURITY.md">بلّغ عن مشكلة أمنية</a> ·
+    <a href="https://github.com/TheFirstTerminal/sentinel/blob/main/SECURITY.md">الإبلاغ عن مشكلة أمنية</a> ·
     <a href="mailto:support@tft.markets">support@tft.markets</a> · <a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a> · <a href="security.html">الأمان</a></span>
   </div>
 </footer>

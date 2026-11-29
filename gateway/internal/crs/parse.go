@@ -15,12 +15,14 @@ package crs
 
 import (
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"regexp"
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 )
 
 // Rule is one SecRule, SecAction or SecMarker. Chained rules hang off Chain.
@@ -109,13 +111,37 @@ func (s *Set) Exclude(specs []string) error {
 	return nil
 }
 
+// File access, replaced by LoadFS to read rules bundled into the program.
+var (
+	readFile  = os.ReadFile
+	globFiles = filepath.Glob
+	loadMu    sync.Mutex
+)
+
+// LoadFS is Load reading from fsys (for example an embed.FS) instead of
+// the disk; dir is a slash-separated path inside it.
+func LoadFS(fsys fs.FS, dir string, paranoia int) (*Set, error) {
+	loadMu.Lock()
+	defer loadMu.Unlock()
+	readFile = func(name string) ([]byte, error) { return fs.ReadFile(fsys, filepath.ToSlash(name)) }
+	globFiles = func(pattern string) ([]string, error) { return fs.Glob(fsys, filepath.ToSlash(pattern)) }
+	defer func() { readFile, globFiles = os.ReadFile, filepath.Glob }()
+	return load(dir, paranoia)
+}
+
 // Load reads the CRS request rules (REQUEST-9*.conf) from dir, plus any
 // crs-setup.conf in dir or its parent. paranoia is 1-4.
 func Load(dir string, paranoia int) (*Set, error) {
+	loadMu.Lock()
+	defer loadMu.Unlock()
+	return load(dir, paranoia)
+}
+
+func load(dir string, paranoia int) (*Set, error) {
 	if paranoia < 1 || paranoia > 4 {
 		return nil, fmt.Errorf("paranoia level must be 1-4")
 	}
-	files, err := filepath.Glob(filepath.Join(dir, "REQUEST-9*.conf"))
+	files, err := globFiles(filepath.Join(dir, "REQUEST-9*.conf"))
 	if err != nil {
 		return nil, err
 	}
@@ -139,7 +165,7 @@ func Load(dir string, paranoia int) (*Set, error) {
 }
 
 func (s *Set) parseFile(path, dir string) error {
-	data, err := os.ReadFile(path)
+	data, err := readFile(path)
 	if err != nil {
 		return err
 	}
