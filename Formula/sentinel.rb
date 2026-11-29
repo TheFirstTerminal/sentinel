@@ -4,27 +4,27 @@
 class Sentinel < Formula
   desc "Security gateway for web apps, APIs and AI endpoints that explains every decision"
   homepage "https://github.com/TheFirstTerminal/sentinel"
-  version "0.19.2"
+  version "0.20.0"
   license :cannot_represent # PolyForm Shield 1.0.0
 
   on_macos do
     on_arm do
-      url "https://github.com/TheFirstTerminal/sentinel/releases/download/v0.19.2/sentinel-0.19.2-darwin-arm64"
-      sha256 "7fd96b6f45dedd7d5f90458c817638f4b4cc06fcb3d24755d7ec3d8c93b80719"
+      url "https://github.com/TheFirstTerminal/sentinel/releases/download/v0.20.0/sentinel-0.20.0-darwin-arm64"
+      sha256 "19dc6352d05a3ca118c562b47746b12da3fa7d0da11c91a11f6be8c812eb2def"
     end
     on_intel do
-      url "https://github.com/TheFirstTerminal/sentinel/releases/download/v0.19.2/sentinel-0.19.2-darwin-amd64"
-      sha256 "3143e12d9c349d8808e68ef05d447d665a36071a73f48f078761ec03b8076afd"
+      url "https://github.com/TheFirstTerminal/sentinel/releases/download/v0.20.0/sentinel-0.20.0-darwin-amd64"
+      sha256 "d37d425540785bbe3dd3bfc12bf49ba76fae1498e705843f5b67742ab6cc71ff"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/TheFirstTerminal/sentinel/releases/download/v0.19.2/sentinel-0.19.2-linux-arm64"
-      sha256 "e2df8ad3525fcad713c47d8903470661deeeccb1c4dacd9d2065aada3d69302b"
+      url "https://github.com/TheFirstTerminal/sentinel/releases/download/v0.20.0/sentinel-0.20.0-linux-arm64"
+      sha256 "abdfff01e0aee5e6e6bd7cb001206bddf8950aaa8b6c3bb2ad8a0b86f37e08e1"
     end
     on_intel do
-      url "https://github.com/TheFirstTerminal/sentinel/releases/download/v0.19.2/sentinel-0.19.2-linux-amd64"
-      sha256 "83620f907fbc9c06e2cf702c75d14add293269ea1ff60a84e5d8ebbadf7e2ad4"
+      url "https://github.com/TheFirstTerminal/sentinel/releases/download/v0.20.0/sentinel-0.20.0-linux-amd64"
+      sha256 "9a7cca01799dd713732713991378396820f4dfc01832a519af6512d328b28c27"
     end
   end
 
