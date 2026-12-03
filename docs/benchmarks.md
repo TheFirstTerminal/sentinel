@@ -100,14 +100,14 @@ release changes the numbers, it is because of work done elsewhere.
 Same setup as above (Docker, default settings, blocking mode), 26 November
 2026:
 
-| Attack family | Requests | Sentinel 0.18.0 | ModSecurity + CRS (PL1) |
+| Attack family | Requests | Sentinel 0.20.1 | ModSecurity + CRS (PL1) |
 |---|---|---|---|
 | Cross-site scripting | 3,000 | 99.7% | 98.0% |
 | SQL injection | 1,390 | 88.6% | 78.0% |
-| Path traversal | 2,976 | 82.9% | 87.8% |
-| Command injection | 3,000 | 78.1% | 53.5% |
+| Path traversal | 2,976 | 83.6% | 87.8% |
+| Command injection | 3,000 | 78.2% | 53.5% |
 | Template injection, XXE | 120 | 93.3% | 86.7% |
-| **All** | **10,486** | **87.2%** | **79.6%** |
+| **All** | **10,486** | **87.4%** | **79.6%** |
 
 This is the number to expect on attacks nobody tuned for. Both lists also
 contain fragments that are only dangerous in some contexts (a bare file name,

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.20.1 · 2026-12-03
+- **Shell obfuscation**: the command injection rules now also see a value the way a shell would read it: quote pairs and backslashes inside words (`i''d`, `wh\oami`, `c"a"t`), `$IFS`, tabs and `<` used as spaces, `|&` and `/bin/` prefixes are undone first. New rule CMDI-008 catches file-reading commands aimed at a path, including wildcard paths like `/???/pa?swd`; `sleep` and `ping -c` after a separator are caught when followed by a number.
+- **A command at the start of a value after a line break** (`%0aid`) is caught: leading line breaks are no longer trimmed away before the rules run.
+- **Sensitive files**: SSH keys (`/.ssh/id_rsa`, `authorized_keys`) and `.bash_history` join the list.
+- Tuned on 10,000 generated evasion variants (99.7% now blocked, from 95.8%), never on the sealed set; no new false alarms on 156,038 real browsing requests. Sealed test: 87.4% (from 87.2%); traversal 83.6%, command injection 78.2%.
+
 ## 0.20.0 · 2026-11-29
 - **Live demo**: [sentinel.tft.markets/demo.html](https://sentinel.tft.markets/demo.html) runs Sentinel's real engine (the same rules, OWASP Core Rule Set, ML model and prompt-injection checks) in the visitor's browser as WebAssembly. Type a request or pick an example and see the decision, the rules that matched and why. Nothing typed leaves the browser. English and Arabic.
 - **Command injection**: commands chained with a single `&` (`file.txt&id`, `x&wget http://…`, `&cmd /c`), a command after a line break inside a request body (`

@@ -183,6 +183,7 @@ func (e *Engine) Inspect(r *http.Request, body []byte) Decision {
 		binary := in.Field == "(raw)" && !utf8.ValidString(in.Value)
 		// "$where" is a common GraphQL variable name, not a MongoDB operator.
 		gqlDoc := isGraphQLField(in.Field) && !in.Name && PlainGraphQL(in.Value)
+		var shellNorm *string // computed once, for the command injection rules
 		for _, rule := range e.rules {
 			if fired[rule.ID] || !rule.targets[in.Target] {
 				continue
@@ -193,10 +194,25 @@ func (e *Engine) Inspect(r *http.Request, body []byte) Decision {
 			if (binary || decoded) && rule.ID == "NULL-001" || gqlDoc && rule.ID == "NOSQL-001" || rule.ID == "XSS-003" && inertSchemesOnly(querySplit(in)) {
 				continue
 			}
-			if rule.pre != nil && !rule.pre.MayMatch(lower) {
+			shell := rule.Category == "cmdi" || rule.Category == "rce"
+			if shell && shellNorm == nil {
+				sh := ShellNormalize(norm)
+				shellNorm = &sh
+			}
+			plain := rule.pre == nil || rule.pre.MayMatch(lower)
+			alt := shell && *shellNorm != norm && (rule.pre == nil || rule.pre.MayMatch(*shellNorm))
+			if !plain && !alt {
 				continue
 			}
-			loc := rule.re.FindStringIndex(norm)
+			text := norm
+			var loc []int
+			if plain {
+				loc = rule.re.FindStringIndex(text)
+			}
+			if loc == nil && alt {
+				text = *shellNorm
+				loc = rule.re.FindStringIndex(text)
+			}
 			if loc == nil {
 				continue
 			}
@@ -209,7 +225,7 @@ func (e *Engine) Inspect(r *http.Request, body []byte) Decision {
 				Severity: rule.Severity,
 				Target:   in.Target,
 				Field:    in.Field,
-				Excerpt:  excerpt(norm, loc[0], loc[1]),
+				Excerpt:  excerpt(text, loc[0], loc[1]),
 			})
 		}
 	}

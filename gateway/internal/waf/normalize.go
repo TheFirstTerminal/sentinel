@@ -44,7 +44,9 @@ func Normalize(s string) string {
 	s = strings.ToLower(s)
 	s = spaces.ReplaceAllString(s, " ")
 	s = newlines.ReplaceAllString(s, "\n") // kept: a newline separates shell commands
-	return strings.TrimSpace(s)
+	// Only spaces are trimmed: a value that starts with a line break
+	// ("%0aid") is a command after the line break.
+	return strings.Trim(s, " \t\r\v\f")
 }
 
 // overlong turns "overlong" UTF-8 forms of . / and \ (%C0%AE, %C0%AF,
@@ -71,3 +73,29 @@ func foldWidth(s string) string {
 		return r
 	}, s)
 }
+
+// ShellNormalize undoes the tricks a shell ignores, so the command
+// injection rules see the command it would run: quote pairs and
+// backslashes inside words (i""d, wh\oami, c"a"t), $IFS, tabs and < used
+// as spaces, |& as a pipe, and /bin/ or /usr/bin/ before a command. It
+// runs on Normalize's output and only for those rules.
+func ShellNormalize(s string) string {
+	if !strings.ContainsAny(s, "'\"\\$\t<&/") {
+		return s
+	}
+	s = shellQuotes.ReplaceAllString(s, "$1$2")
+	s = shellEscape.ReplaceAllString(s, "$1$2")
+	s = shellIFS.ReplaceAllString(s, " ")
+	s = strings.NewReplacer("\t", " ", "|&", "|").Replace(s)
+	s = shellRedirect.ReplaceAllString(s, "$1 ")
+	s = shellBin.ReplaceAllString(s, "$1")
+	return s
+}
+
+var (
+	shellQuotes   = regexp.MustCompile(`([a-z0-9])(?:''|"")+([a-z0-9])`)
+	shellEscape   = regexp.MustCompile(`([a-z0-9])\\([a-z0-9])`)
+	shellIFS      = regexp.MustCompile(`\$\{ifs[^}]{0,8}\}|\$ifs\b|\$\{ifs\}`)
+	shellRedirect = regexp.MustCompile(`([a-z0-9])<`)
+	shellBin      = regexp.MustCompile(`(^|[\s;|&` + "`" + `(])/(?:usr/)?(?:local/)?s?bin/`)
+)

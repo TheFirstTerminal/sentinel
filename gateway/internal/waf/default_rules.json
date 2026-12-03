@@ -245,7 +245,7 @@
       "body",
       "cookies"
     ],
-    "pattern": "/etc/(?:passwd|shadow|hosts)|/proc/self/|win\\.ini|boot\\.ini"
+    "pattern": "/etc/(?:passwd|shadow|hosts)|/proc/self/|win\\.ini|boot\\.ini|/\\.ssh/(?:id_(?:rsa|dsa|ecdsa|ed25519)|authorized_keys)\\b|\\.bash_history\\b"
   },
   {
     "id": "NULL-001",
@@ -271,7 +271,7 @@
       "cookies",
       "headers"
     ],
-    "pattern": "(?:;|\\||&&|\\$\\(|`)\\s*(?:cat|ls|id|whoami|uname|pwd|wget|curl|nc|ncat|bash|sh|ping|nslookup|powershell|cmd)(?:$|[\\s;|&<>'\\\"`)$])|&\\s*(?:id|whoami|uname(?:\\s+-a)?|ipconfig|ifconfig)\\s*$|&\\s*(?:wget|curl)\\s+(?:-\\S+\\s+)*\\S+\\s*$|&\\s*(?:cmd|powershell)(?:\\.exe)?\\s+[/-]"
+    "pattern": "(?:;|\\||&&|\\$\\(|`)\\s*(?:cat|ls|id|whoami|uname|pwd|wget|curl|nc|ncat|bash|sh|ping|nslookup|powershell|cmd)(?:$|[\\s;|&<>'\\\"`)$])|&\\s*(?:id|whoami|uname(?:\\s+-a)?|ipconfig|ifconfig)\\s*$|&\\s*(?:wget|curl)\\s+(?:-\\S+\\s+)*\\S+\\s*$|&\\s*(?:cmd|powershell)(?:\\.exe)?\\s+[/-]|(?:;|\\||&&|\\$\\(|`)\\s*(?:sleep|ping\\s+-[cn])\\s+\\d+(?:$|[\\s;|&)`])"
   },
   {
     "id": "CMDI-002",
@@ -492,6 +492,19 @@
       "body"
     ],
     "pattern": "(?:\\n|%0[aA])\\s*(?:id|whoami|ifconfig|ipconfig(?:\\s+/all)?|uname\\s+-a)\\s*(?:(?:\\n|%0[aA])\\s*)?$|(?:\\n|%0[aA])\\s*(?:wget|curl)\\s+(?:-\\S+\\s+)*(?:https?://|[a-z0-9-]+\\.[a-z]{2,}\\b)|(?:\\n|%0[aA])\\s*(?:cat|ls)\\s+(?:-[a-z]+\\s+)*/|(?:\\n|%0[aA])\\s*(?:sleep|ping)\\s+(?:-[a-z]\\s+\\d+\\s+)?\\d|(?:\\n|%0[aA])\\s*(?:bash|sh)\\s+-[ci]\\b|(?:\\n|%0[aA])\\s*(?:nc|ncat)\\s+(?:-[a-z]+\\s+)*\\S+\\s+\\d+|(?:\\n|%0[aA])\\s*(?:cmd(?:\\.exe)?\\s+/c|powershell(?:\\.exe)?\\s+-)"
+  },
+  {
+    "id": "CMDI-008",
+    "name": "Shell command reading a file (cat, head, tail, more…), also with wildcards like /???/pa?swd",
+    "category": "cmdi",
+    "severity": 5,
+    "targets": [
+      "query",
+      "body",
+      "cookies",
+      "headers"
+    ],
+    "pattern": "(?:[;|&`\\n]|\\$\\()\\s*(?:cat|head|tail|more|less|nl|tac|od|xxd|strings|base64)\\s+(?:-\\S+\\s+)*/(?:[a-z0-9?*._-]+/)*[a-z0-9?*._-]*(?:\\?|\\*|passwd|shadow|hosts|environ|id_rsa|\\.env)"
   },
   {
     "id": "SSTI-003",
